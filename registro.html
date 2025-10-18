@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Usuario</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .registro-container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .registro-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background-color: #0072ff;
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0059cc;
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .extra-links a {
+      text-decoration: none;
+      color: #0072ff;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="registro-container">
+    <h2>Crear cuenta</h2>
+    <form id="formRegistro">
+      <label for="nombres">Nombres completos</label>
+      <input type="text" name="nombres" id="nombres" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" name="telefono" id="telefono" required pattern="[0-9]{9,}" placeholder="Ej: 987654321">
+
+      <label for="direccion">Dirección</label>
+      <input type="text" name="direccion" id="direccion" required>
+
+      <label for="clave">Contraseña</label>
+      <input type="password" name="clave" id="clave" required>
+
+      <label for="clave_confirmar">Confirmar contraseña</label>
+      <input type="password" name="clave_confirmar" id="clave_confirmar" required>
+
+      <input type="submit" value="Registrarme">
+    </form>
+
+    <div class="extra-links">
+      ¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("formRegistro").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const nombres = document.getElementById("nombres").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const direccion = document.getElementById("direccion").value.trim();
+      const clave = document.getElementById("clave").value;
+      const claveConfirmar = document.getElementById("clave_confirmar").value;
+
+      if (clave !== claveConfirmar) {
+        alert("⚠️ Las contraseñas no coinciden.");
+        return;
+      }
+
+      // Simular almacenamiento en localStorage
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+      // Verificar si el correo ya está registrado
+      const existe = usuarios.find(u => u.email === email);
+      if (existe) {
+        alert("⚠️ Este correo ya está registrado. Intenta con otro.");
+        return;
+      }
+
+      // Crear usuario
+      const nuevoUsuario = { nombres, email, telefono, direccion, clave };
+      usuarios.push(nuevoUsuario);
+
+      localStorage.setItem("usuarios", JSON.stringify(usuarios));
+      alert("✅ Registro exitoso. Ahora puedes iniciar sesión.");
+
+      // Redirigir a login
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+</html>

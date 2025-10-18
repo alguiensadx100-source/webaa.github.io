@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #6dd5ed, #2193b0);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #2193b0;
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1b7b95;
+    }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .extra-links a {
+      text-decoration: none;
+      color: #2193b0;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Iniciar sesión</h2>
+
+    <form id="formLogin">
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" required>
+
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" required>
+
+      <input type="submit" value="Ingresar">
+    </form>
+
+    <div class="extra-links">
+      ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("formLogin").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const clave = document.getElementById("clave").value.trim();
+
+      // Recuperar usuarios del almacenamiento
+      const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+      // Buscar usuario
+      const usuario = usuarios.find(u => u.email === email && u.clave === clave);
+
+      if (usuario) {
+        // Guardar usuario activo en la sesión
+        localStorage.setItem("usuarioActivo", JSON.stringify(usuario));
+
+        alert(`Bienvenido, ${usuario.nombres}! 🌎`);
+        window.location.href = "index.html"; // Redirige al inicio
+      } else {
+        alert("❌ Correo o contraseña incorrectos.");
+      }
+    });
+  </script>
+
+</body>
+</html>

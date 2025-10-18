@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto - DescubreWorld</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #83a4d4, #b6fbff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="contactoForm">
+    <h2>Contáctanos</h2>
+
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" required>
+
+    <label for="email">Correo electrónico</label>
+    <input type="email" id="email" required>
+
+    <label for="mensaje">Mensaje</label>
+    <textarea id="mensaje" rows="5" required></textarea>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    document.getElementById("contactoForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      if (!nombre || !email || !mensaje) {
+        alert("⚠️ Por favor completa todos los campos.");
+        return;
+      }
+
+      const nuevoMensaje = {
+        nombre: nombre,
+        email: email,
+        mensaje: mensaje,
+        fecha: new Date().toLocaleString()
+      };
+
+      // Recuperar los mensajes existentes
+      let mensajes = JSON.parse(localStorage.getItem("mensajes")) || [];
+      mensajes.push(nuevoMensaje);
+
+      // Guardar en localStorage
+      localStorage.setItem("mensajes", JSON.stringify(mensajes));
+
+      alert("✅ Mensaje enviado correctamente.");
+      document.getElementById("contactoForm").reset();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mensajes Recibidos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3f6fa;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0078d7;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .vacio {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📩 Mensajes Recibidos</h1>
+  <table id="tablaMensajes">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Mensaje</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpoTabla"></tbody>
+  </table>
+
+  <div style="text-align:center;">
+    <button onclick="borrarMensajes()">🗑️ Borrar todos</button>
+  </div>
+
+  <script>
+    const cuerpoTabla = document.getElementById("cuerpoTabla");
+    const mensajes = JSON.parse(localStorage.getItem("mensajes")) || [];
+
+    if (mensajes.length === 0) {
+      cuerpoTabla.innerHTML = `<tr><td colspan="4" class="vacio">No hay mensajes guardados</td></tr>`;
+    } else {
+      mensajes.forEach(m => {
+        const fila = `<tr>
+          <td>${m.nombre}</td>
+          <td>${m.email}</td>
+          <td>${m.mensaje}</td>
+          <td>${m.fecha}</td>
+        </tr>`;
+        cuerpoTabla.innerHTML += fila;
+      });
+    }
+
+    function borrarMensajes() {
+      if (confirm("¿Seguro que deseas eliminar todos los mensajes?")) {
+        localStorage.removeItem("mensajes");
+        location.reload();
+      }
+    }
+  </script>
+
+</body>
+</html>

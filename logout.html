@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cerrando sesión...</title>
+  <script>
+    // Al cargar la página, limpiar los datos del usuario
+    window.onload = function () {
+      // Si usas localStorage para recordar al usuario
+      localStorage.removeItem("usuarioActivo");
+
+      // Si también usas sessionStorage para sesiones temporales
+      sessionStorage.clear();
+
+      alert("👋 Sesión cerrada correctamente.");
+
+      // Redirigir al login
+      window.location.href = "login.html";
+    };
+  </script>
+</head>
+<body>
+</body>
+</html>
